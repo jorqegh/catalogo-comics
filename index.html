@@ -1,1 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comics & Art Catalog</title>
+    <link rel="stylesheet" href="src/css/style.css">
+</head>
+<body>
+    <header>
+        <h1 id="main-title">Catálogo de Cómics</h1>
+        <div class="lang-switcher">
+            <button onclick="cambiarIdioma('es')">ESP</button>
+            <button onclick="cambiarIdioma('en')">ENG</button>
+        </div>
+    </header>
+
+    <main id="catalogo-grid" class="grid"></main>
+
+    <script src="src/js/data.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const claveUrl = urlParams.get('acceso');
+
+        if (claveUrl === CLAVE_ACCESO) {
+            sessionStorage.setItem('accesoPermitidoComics', CLAVE_ACCESO);
+        }
+
+        if (sessionStorage.getItem('accesoPermitidoComics') !== CLAVE_ACCESO) {
+            document.body.innerHTML = `
+                <div style="text-align:center; margin-top:80px; font-family:sans-serif; padding:20px;">
+                    <h2>Catálogo privado / Private Catalog</h2>
+                    <p>Necesitas un enlace de acceso actualizado para ver estas ilustraciones.</p>
+                </div>
+            `;
+        } else {
+            let idiomaActual = localStorage.getItem('idioma') || 'es';
+
+            function renderCatalogo() {
+                document.getElementById('main-title').innerText = idiomaActual === 'es' ? 'Mi Catálogo de Cómics' : 'My Comics Catalog';
+                const grid = document.getElementById('catalogo-grid');
+                grid.innerHTML = '';
+
+                comics.forEach(item => {
+                    const info = item[idiomaActual];
+                    grid.innerHTML += `
+                        <div class="card">
+                            <img src="${item.fotoMiniatura}" alt="${info.titulo}">
+                            <h3>${info.titulo}</h3>
+                            <a href="detalle.html?id=${item.id}" class="btn">${interfazUpt[idiomaActual].verDetalle}</a>
+                        </div>
+                    `;
+                });
+            }
+
+            window.cambiarIdioma = function(lang) {
+                localStorage.setItem('idioma', lang);
+                idiomaActual = lang;
+                renderCatalogo();
+            };
+
+            renderCatalogo();
+        }
+    </script>
+</body>
+</html>
 
