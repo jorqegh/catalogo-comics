@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comic Detail</title>
+    <link rel="stylesheet" href="src/css/style.css">
+</head>
+<body>
+    <header>
+        <div></div>
+        <div class="lang-switcher">
+            <button onclick="cambiarIdioma('es')">ESP</button>
+            <button onclick="cambiarIdioma('en')">ENG</button>
+        </div>
+    </header>
+
+    <main class="detalle-container">
+        <a href="index.html" id="btn-volver" class="btn-back">← Volver</a>
+        <h1 id="comic-titulo"></h1>
+        <p id="comic-tecnica" class="tecnica"></p>
+        <p id="comic-descripcion"></p>
+        
+        <div class="foto-unica">
+            <img id="foto-completa" src="" alt="Full Size Artwork">
+        </div>
+    </main>
+
+    <script src="src/js/data.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const claveUrl = urlParams.get('acceso');
+
+        if (claveUrl === CLAVE_ACCESO) {
+            sessionStorage.setItem('accesoPermitidoComics', CLAVE_ACCESO);
+        }
+
+        if (sessionStorage.getItem('accesoPermitidoComics') !== CLAVE_ACCESO) {
+            document.body.innerHTML = `
+                <div style="text-align:center; margin-top:80px; font-family:sans-serif; padding:20px;">
+                    <h2>Catálogo privado / Private Catalog</h2>
+                    <p>Necesitas un enlace de acceso actualizado para ver esta ilustración.</p>
+                </div>
+            `;
+        } else {
+            let idiomaActual = localStorage.getItem('idioma') || 'es';
+            const comicId = urlParams.get('id');
+            const item = comics.find(c => c.id === comicId);
+
+            function renderDetalle() {
+                if (!item) {
+                    document.body.innerHTML = '<div class="detalle-container"><h1>Ilustración no encontrada / Artwork not found</h1><a href="index.html" class="btn-back">← Volver</a></div>';
+                    return;
+                }
+                const info = item[idiomaActual];
+                document.getElementById('btn-volver').innerText = interfazUpt[idiomaActual].volver;
+                document.getElementById('comic-titulo').innerText = info.titulo;
+                document.getElementById('comic-descripcion').innerText = info.descripcion;
+                document.getElementById('comic-tecnica').innerText = `${interfazUpt[idiomaActual].infoExtra} ${item.tecnica}`;
+                document.getElementById('foto-completa').src = item.fotoCompleta;
+            }
+
+            window.cambiarIdioma = function(lang) {
+                localStorage.setItem('idioma', lang);
+                idiomaActual = lang;
+                renderDetalle();
+            };
+
+            renderDetalle();
+        }
+    </script>
+</body>
+</html>
