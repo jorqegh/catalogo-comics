@@ -39,7 +39,7 @@ const comics = [
     id: "figura-5",
     tecnica: "Lápices de colores sobre papel / Colours pencils on paper",
     fotoMiniatura: "src/img/Kenji_mini.png",
-    fotoCompleta: "src/img/kenji_full.png",
+    fotoCompleta: "src/img/Kenji_full.png",
     es: { titulo: "Figura #5 - Título", descripcion: "Ilustración de Kenji hecha a mano." },
     en: { titulo: "Figure #5 - Title", descripcion: "Kenji hand-drawn illustration." }
   },
